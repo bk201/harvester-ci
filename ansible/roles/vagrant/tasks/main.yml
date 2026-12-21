@@ -1,9 +1,9 @@
 ---
 - ansible.builtin.include_tasks: _opensuse.yml
-  when: ansible_distribution == "openSUSE Leap"
+  when: ansible_facts["distribution"] == "openSUSE Leap"
 
 - ansible.builtin.include_tasks: _ubuntu.yml
-  when: ansible_distribution == "Ubuntu"
+  when: ansible_facts["distribution"] == "Ubuntu"
 
 
 - name: add users to libvirt group

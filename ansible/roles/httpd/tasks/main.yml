@@ -8,11 +8,11 @@
 
 - ansible.builtin.set_fact:
     httpd_group: "nginx"
-  when: ansible_distribution == "openSUSE Leap"
+  when: ansible_facts["distribution"] == "openSUSE Leap"
 
 - ansible.builtin.set_fact:
     httpd_group: "www-data"
-  when: ansible_distribution == "Ubuntu"
+  when: ansible_facts["distribution"] == "Ubuntu"
 
 - name: Create artifacts directory
   ansible.builtin.file:
@@ -27,10 +27,10 @@
     - "/srv/www/htdocs/harvester/images"
 
 - ansible.builtin.include_tasks: _opensuse.yml
-  when: ansible_distribution == "openSUSE Leap"
+  when: ansible_facts["distribution"] == "openSUSE Leap"
 
 - ansible.builtin.include_tasks: _ubuntu.yml
-  when: ansible_distribution == "Ubuntu"
+  when: ansible_facts["distribution"] == "Ubuntu"
 
 - name: add users to nginx group
   ansible.builtin.user:

@@ -5,4 +5,4 @@
     executable: /bin/bash
     creates: /usr/local/bin/helm
   environment:
-    PATH: "/usr/local/bin:{{ ansible_env.PATH }}"
+    PATH: "/usr/local/bin:{{ ansible_facts['env']['PATH'] }}"
