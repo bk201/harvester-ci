@@ -1,10 +1,8 @@
-{
+{% set daemon_config = {} %}
 {% if docker_insecure_registries|length > 0 %}
-  "insecure-registries": [
-  {% for reg in docker_insecure_registries %}
-      "{{ reg }}"{% if not loop.last %},{% endif %}
-  {% endfor %}
-
-  ]
+{% set _ = daemon_config.update({"insecure-registries": docker_insecure_registries}) %}
 {% endif %}
-}
+{% if docker_registry_mirrors|length > 0 %}
+{% set _ = daemon_config.update({"registry-mirrors": docker_registry_mirrors}) %}
+{% endif %}
+{{ daemon_config | to_nice_json }}
