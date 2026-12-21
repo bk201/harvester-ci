@@ -47,7 +47,5 @@ tasks:
       - ./scripts/ssh-ci-vm.sh
   ci-provision:
     desc: "Run the ansible playbook against the CI VM"
-    deps:
-      - ci-up
     cmds:
       - ./scripts/run-ci-ansible.sh {{ .CLI_ARGS }}
