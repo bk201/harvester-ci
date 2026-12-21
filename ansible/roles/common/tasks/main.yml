@@ -28,7 +28,7 @@
   ansible.builtin.user:
     name: "{{ item }}"
     generate_ssh_key: yes
-    shell: /bin/bash
+    # Do not set `shell` here: it would overwrite the shell configured later by users
   loop: "{{ common_ci_users }}"
 
 - name: Add authorized_keys
