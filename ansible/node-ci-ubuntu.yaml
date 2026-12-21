@@ -13,8 +13,6 @@
     - role: virtualization
       vars:
         virtualization_libvirt_group_users: ["{{ ansible_user }}", "github", "github2", "github3"]
-        # do not add the login user to the sudoers, it will break the passwordless power
-        virtualization_sudo_users: ["github", "github2", "github3"]
     - role: httpd
       vars:
         httpd_nginx_group_users: ["{{ ansible_user }}", "github", "github2", "github3"]
