@@ -6,8 +6,13 @@ vm_cpu: 2
 vm_memory_in_gib: 4
 vm_disk_size: 20
 
-image_name: harvester-ci-opensuse-leap
-image_url: http://10.115.1.6/iso/harvester_vm_images_for_tests/openSUSE-Leap-15.6.x86_64-NoCloud.qcow2
+image:
+  name: harvester-ci-opensuse-leap
+  url: http://10.115.1.6/iso/harvester_vm_images_for_tests/openSUSE-Leap-15.6.x86_64-NoCloud.qcow2
+  # optional: storage class used for the VM image
+  # storage_class: lvm-vg01
+  # optional: image backend, backingimage (default) or cdi
+  # backend: backingimage
 
 ssh_pubkey_name: harvester-ci-ssh-key
 vm_user_name: opensuse

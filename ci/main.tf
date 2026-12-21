@@ -24,12 +24,15 @@ data "harvester_network" "existing" {
 }
 
 resource "harvester_image" "vm_image" {
-  name      = local.config.image_name
+  name      = local.config.image.name
   namespace = local.config.namespace
 
-  display_name = local.config.image_name
+  display_name = local.config.image.name
   source_type  = "download"
-  url          = local.config.image_url
+  url          = local.config.image.url
+
+  storage_class_name = try(local.config.image.storage_class, null)
+  backend            = try(local.config.image.backend, "backingimage")
 }
 
 resource "harvester_ssh_key" "mysshkey" {
