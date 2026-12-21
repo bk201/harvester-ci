@@ -20,8 +20,21 @@
     - vagrant-libvirt
   when: virtualization_install_vagrant | bool
 
-- name: start libvirtd
-  service:
-    name: libvirtd
+- name: Start modular libvirt daemon sockets
+  ansible.builtin.systemd_service:
+    name: "{{ item }}.socket"
     state: started
-    enabled: yes
+    enabled: true
+  loop:
+    - virtqemud
+    - virtnetworkd
+    - virtstoraged
+    - virtnodedevd
+    - virtsecretd
+    - virtlogd
+    - virtlockd
+
+- name: Check that the virtqemud socket exists
+  ansible.builtin.wait_for:
+    path: /run/libvirt/virtqemud-sock
+    timeout: 10
