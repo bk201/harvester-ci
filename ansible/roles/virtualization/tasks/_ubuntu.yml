@@ -18,4 +18,4 @@
       vagrant plugin install vagrant-libvirt
     fi
   become_user: "{{ item }}"
-  loop: "{{ vagrant_libvirt_group_users }}"
+  loop: "{{ virtualization_libvirt_group_users }}"

@@ -18,6 +18,7 @@
     name:
     - vagrant
     - vagrant-libvirt
+  when: virtualization_install_vagrant | bool
 
 - name: start libvirtd
   service:

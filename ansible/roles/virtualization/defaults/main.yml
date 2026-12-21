@@ -1,0 +1,11 @@
+---
+# defaults file for virtualization
+
+# add these users to libvirt group
+virtualization_libvirt_group_users: []
+
+# These users can run some sudo commands without passwords
+virtualization_sudo_users: []
+
+# install vagrant and the vagrant-libvirt plugin
+virtualization_install_vagrant: false

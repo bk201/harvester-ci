@@ -3,7 +3,9 @@
   when: ansible_facts["distribution"] == "openSUSE Leap"
 
 - ansible.builtin.include_tasks: _ubuntu.yml
-  when: ansible_facts["distribution"] == "Ubuntu"
+  when:
+    - ansible_facts["distribution"] == "Ubuntu"
+    - virtualization_install_vagrant | bool
 
 
 - name: add users to libvirt group
@@ -12,7 +14,7 @@
     groups:
       - libvirt
     append: yes
-  loop: "{{ vagrant_libvirt_group_users }}"
+  loop: "{{ virtualization_libvirt_group_users }}"
 
 - name: export LIBVIRT DEFAULT URI
   lineinfile:
@@ -21,7 +23,7 @@
     regexp: '^#?\s*{{ item.1.key }}='
     state: present
   with_nested:
-    - "{{ vagrant_libvirt_group_users }}"
+    - "{{ virtualization_libvirt_group_users }}"
     - - { key: LIBVIRT_DEFAULT_URI,  value: 'qemu:///system' }
 
 - name: allow run sudo iptables without password
@@ -30,7 +32,7 @@
     state: present
     user: "{{ item }}"
     commands: /usr/sbin/iptables
-  loop: "{{ vagrant_sudo_users }}"
+  loop: "{{ virtualization_sudo_users }}"
 
 - name: add the script to enable libvirt network route
   ansible.builtin.copy:
